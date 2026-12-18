@@ -3,9 +3,9 @@
     "short_name": "Sudhanshu",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#09090B",
-    "theme_color": "#09090B",
-    "description": "Sudhanshu Singh — Flutter Developer Portfolio",
+    "background_color": "#101110",
+    "theme_color": "#101110",
+    "description": "Sudhanshu Singh — Flutter Developer in Mumbai building Android, iOS and web apps with Dart, Firebase and Supabase.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

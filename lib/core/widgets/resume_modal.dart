@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/link.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../constants/portfolio_data.dart';
 import '../theme/app_colors.dart';
@@ -20,7 +21,10 @@ class ResumeModal extends StatelessWidget {
   Future<void> _launchUrl(String url) async {
     final uri = Uri.parse(url);
     try {
-      final launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
+      final launched = await launchUrl(
+        uri,
+        mode: LaunchMode.externalApplication,
+      );
       if (!launched) {
         await launchUrl(uri);
       }
@@ -64,7 +68,10 @@ class ResumeModal extends StatelessWidget {
                           decoration: BoxDecoration(
                             color: const Color(0xFF161622),
                             borderRadius: BorderRadius.circular(6),
-                            border: Border.all(color: AppColors.accent, width: 1),
+                            border: Border.all(
+                              color: AppColors.accent,
+                              width: 1,
+                            ),
                           ),
                           child: Center(
                             child: Text(
@@ -89,7 +96,10 @@ class ResumeModal extends StatelessWidget {
                               ),
                               Text(
                                 'RESUME • 2026',
-                                style: AppTypography.monoLabel(fontSize: 10.5, color: AppColors.accent),
+                                style: AppTypography.monoLabel(
+                                  fontSize: 10.5,
+                                  color: AppColors.accent,
+                                ),
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ],
@@ -100,7 +110,11 @@ class ResumeModal extends StatelessWidget {
                   ),
                   IconButton(
                     onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.close_rounded, color: AppColors.textMuted, size: 22),
+                    icon: const Icon(
+                      Icons.close_rounded,
+                      color: AppColors.textMuted,
+                      size: 22,
+                    ),
                   ),
                 ],
               ),
@@ -110,24 +124,36 @@ class ResumeModal extends StatelessWidget {
 
               Text(
                 'ROLE & SPECIALIZATION',
-                style: AppTypography.monoLabel(fontSize: 9.5, color: AppColors.textMuted),
+                style: AppTypography.monoLabel(
+                  fontSize: 9.5,
+                  color: AppColors.textMuted,
+                ),
               ),
               const SizedBox(height: 4),
               Text(
                 '${PortfolioData.role} at ${PortfolioData.company}',
-                style: AppTypography.bodyMedium(color: AppColors.textPrimary, fontWeight: FontWeight.w600),
+                style: AppTypography.bodyMedium(
+                  color: AppColors.textPrimary,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
               const SizedBox(height: 3),
               Text(
                 PortfolioData.location,
-                style: AppTypography.monoLabel(fontSize: 11, color: AppColors.accent),
+                style: AppTypography.monoLabel(
+                  fontSize: 11,
+                  color: AppColors.accent,
+                ),
               ),
 
               const SizedBox(height: 16),
 
               Text(
                 'SUMMARY',
-                style: AppTypography.monoLabel(fontSize: 9.5, color: AppColors.textMuted),
+                style: AppTypography.monoLabel(
+                  fontSize: 9.5,
+                  color: AppColors.textMuted,
+                ),
               ),
               const SizedBox(height: 5),
               Text(
@@ -139,7 +165,10 @@ class ResumeModal extends StatelessWidget {
 
               Text(
                 'VERIFIED CORE COMPETENCIES',
-                style: AppTypography.monoLabel(fontSize: 9.5, color: AppColors.textMuted),
+                style: AppTypography.monoLabel(
+                  fontSize: 9.5,
+                  color: AppColors.textMuted,
+                ),
               ),
               const SizedBox(height: 8),
               Wrap(
@@ -147,6 +176,7 @@ class ResumeModal extends StatelessWidget {
                 runSpacing: 6,
                 children: const [
                   LuxuryBadge(label: 'Flutter & Dart'),
+                  LuxuryBadge(label: 'Firebase & Supabase'),
                   LuxuryBadge(label: 'Bloc & Provider'),
                   LuxuryBadge(label: 'REST APIs'),
                   LuxuryBadge(label: 'Hive & SQLite'),
@@ -157,27 +187,68 @@ class ResumeModal extends StatelessWidget {
 
               const SizedBox(height: 24),
 
-              // Direct Resume PDF Action Button
-              MouseRegion(
-                cursor: SystemMouseCursors.click,
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => _launchUrl(PortfolioData.resumeUrl),
-                  child: Container(
-                    width: double.infinity,
-                    constraints: const BoxConstraints(minHeight: 44),
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                    decoration: BoxDecoration(
-                      color: AppColors.surfaceElevated,
-                      border: Border.all(color: AppColors.accent, width: 1.0),
+              // Direct Resume HTML & PDF Actions
+              Link(
+                uri: Uri.parse(PortfolioData.resumeUrl),
+                target: LinkTarget.self,
+                builder: (context, followLink) => MouseRegion(
+                  cursor: SystemMouseCursors.click,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap:
+                        followLink ?? () => _launchUrl(PortfolioData.resumeUrl),
+                    child: Container(
+                      width: double.infinity,
+                      constraints: const BoxConstraints(minHeight: 44),
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      decoration: BoxDecoration(
+                        color: AppColors.surfaceElevated,
+                        border: Border.all(color: AppColors.accent, width: 1.0),
+                      ),
+                      alignment: Alignment.center,
+                      child: Text(
+                        'VIEW FULL RÉSUMÉ ↗',
+                        style: AppTypography.monoLabel(
+                          fontSize: 12,
+                          color: AppColors.accent,
+                        ).copyWith(fontWeight: FontWeight.w600),
+                      ),
                     ),
-                    alignment: Alignment.center,
-                    child: Text(
-                      'DOWNLOAD RESUME PDF ↗',
-                      style: AppTypography.monoLabel(
-                        fontSize: 12,
-                        color: AppColors.accent,
-                      ).copyWith(fontWeight: FontWeight.w600),
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 10),
+
+              Link(
+                uri: Uri.parse(PortfolioData.resumePdfUrl),
+                target: LinkTarget.blank,
+                builder: (context, followLink) => MouseRegion(
+                  cursor: SystemMouseCursors.click,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap:
+                        followLink ??
+                        () => _launchUrl(PortfolioData.resumePdfUrl),
+                    child: Container(
+                      width: double.infinity,
+                      constraints: const BoxConstraints(minHeight: 40),
+                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      decoration: BoxDecoration(
+                        color: Colors.transparent,
+                        border: Border.all(
+                          color: AppColors.borderLight,
+                          width: 1.0,
+                        ),
+                      ),
+                      alignment: Alignment.center,
+                      child: Text(
+                        'DOWNLOAD RESUME PDF ↗',
+                        style: AppTypography.monoLabel(
+                          fontSize: 11,
+                          color: AppColors.textPrimary,
+                        ).copyWith(fontWeight: FontWeight.w600),
+                      ),
                     ),
                   ),
                 ),

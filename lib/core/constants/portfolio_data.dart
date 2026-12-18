@@ -8,9 +8,9 @@ class PortfolioData {
   // Personal Info
   static const String name = 'Sudhanshu Singh';
   static const String monogram = 'SD';
-  static const String role = 'Flutter Developer • Mobile App Developer';
+  static const String role = 'Flutter Developer • Mobile & Web App Developer';
   static const String headline = 'CRAFTING RESILIENT MOBILE EXPERIENCES';
-  static const String location = 'Vapi, Gujarat, India';
+  static const String location = 'Mumbai, India';
   static const String company = 'RND Technosoft';
   static const String previousCompany = 'AGB Software';
   static const String email = 'about.sudhanshu@gmail.com';
@@ -18,29 +18,32 @@ class PortfolioData {
 
   // Social URLs
   static const String githubUrl = 'https://github.com/Sudhanshu20d';
-  static const String linkedinUrl = 'https://www.linkedin.com/in/sudhanshu-singh-0a4822278/';
+  static const String linkedinUrl =
+      'https://www.linkedin.com/in/sudhanshu-singh-0a4822278/';
   static const String instagramUrl = 'https://www.instagram.com/Shudhanshu_sd/';
   static const String twitterUrl = 'https://x.com/shudhanshu_sd?s=11';
-  static const String resumeUrl = 'resume.pdf';
+  static const String resumeUrl = 'resume.html';
+  static const String resumePdfUrl = 'resume.pdf';
 
   // Images
   static const String portraitAsset = 'assets/images/portrait/sudhanshu.jpg';
-  static const String githubAvatarAsset = 'assets/images/portrait/github_avatar.png';
+  static const String githubAvatarAsset =
+      'assets/images/portrait/github_avatar.png';
 
   // Metadata pills
   static const List<String> heroPills = [
     'Flutter Developer',
-    'Vapi / Gujarat / India',
+    'Mumbai, India',
     'Available for Freelance',
     '2026 Portfolio',
   ];
 
   // About Statement
   static const String aboutStatement =
-      'I build production-ready Flutter applications focused on performance, clean architecture, scalable APIs and delightful user experience.';
+      'I build production-ready Flutter applications for Android, iOS and web focused on performance, clean architecture, scalable APIs, Firebase, Supabase and delightful user experience.';
 
   static const String aboutBio =
-      'Specialized in architecting high-performance cross-platform mobile apps for Android and iOS using Flutter and Dart. With experience shipping consumer applications on the Google Play Store as well as building dedicated enterprise distribution tools at RND Technosoft and AGB Software, I turn product requirements into fluid, 60fps user experiences with clean state management and modular architecture.';
+      'Specialized in architecting high-performance cross-platform apps for Android, iOS and web using Flutter, Dart, Firebase and Supabase. With experience shipping consumer applications on the Google Play Store as well as building dedicated enterprise distribution tools at RND Technosoft and AGB Software, I turn product requirements into fluid, 60fps user experiences with clean state management and modular architecture.';
 
   // Experience Timeline
   static const List<ExperienceModel> experiences = [
@@ -52,7 +55,14 @@ class PortfolioData {
       status: 'CURRENT',
       summary:
           'Engineering production Flutter mobile applications, integrating complex REST APIs, state management architectures, and delivering published consumer and commercial applications to the Google Play Store.',
-      technologies: ['Flutter', 'Dart', 'REST APIs', 'State Management', 'Git', 'Android'],
+      technologies: [
+        'Flutter',
+        'Dart',
+        'REST APIs',
+        'State Management',
+        'Git',
+        'Android',
+      ],
     ),
     ExperienceModel(
       index: '02',
@@ -62,7 +72,13 @@ class PortfolioData {
       status: 'PREVIOUS',
       summary:
           'Developed responsive cross-platform user interfaces, local storage workflows, and mobile application modules with clean Dart codebases and team collaboration.',
-      technologies: ['Flutter', 'Dart', 'Local Storage', 'Responsive UI', 'Git'],
+      technologies: [
+        'Flutter',
+        'Dart',
+        'Local Storage',
+        'Responsive UI',
+        'Git',
+      ],
     ),
   ];
 
@@ -71,9 +87,14 @@ class PortfolioData {
     {'name': 'Flutter', 'category': 'Framework', 'level': 'Core'},
     {'name': 'Dart', 'category': 'Language', 'level': 'Core'},
     {'name': 'Firebase', 'category': 'Cloud & Tools', 'level': 'Technology'},
+    {'name': 'Supabase', 'category': 'Cloud & Tools', 'level': 'Technology'},
     {'name': 'REST APIs', 'category': 'Networking', 'level': 'Integration'},
     {'name': 'Bloc', 'category': 'Architecture', 'level': 'State Management'},
-    {'name': 'Provider', 'category': 'Architecture', 'level': 'State Management'},
+    {
+      'name': 'Provider',
+      'category': 'Architecture',
+      'level': 'State Management',
+    },
     {'name': 'Hive', 'category': 'Storage', 'level': 'Local DB'},
     {'name': 'SQLite', 'category': 'Storage', 'level': 'Local DB'},
     {'name': 'Git', 'category': 'VCS', 'level': 'Version Control'},
@@ -97,6 +118,8 @@ class PortfolioData {
     'PROVIDER',
     '•',
     'FIREBASE',
+    '•',
+    'SUPABASE',
     '•',
     'HIVE',
     '•',
@@ -135,8 +158,10 @@ class PortfolioData {
         'assets/images/projects/vapi_startup_screen3.png',
         'assets/images/projects/vapi_startup_screen4.png',
       ],
-      playStoreUrl: 'https://play.google.com/store/apps/details?id=com.app.mycitycommunity&pcampaignid=web_share',
-      appStoreUrl: 'https://apps.apple.com/us/app/vapi-startup-community/id6759277348',
+      playStoreUrl:
+          'https://play.google.com/store/apps/details?id=com.app.mycitycommunity&pcampaignid=web_share',
+      appStoreUrl:
+          'https://apps.apple.com/us/app/vapi-startup-community/id6759277348',
       type: ProjectType.published,
     ),
     ProjectModel(
@@ -160,7 +185,8 @@ class PortfolioData {
         'assets/images/projects/bhajan_kirtan_screen3.png',
         'assets/images/projects/bhajan_kirtan_screen4.png',
       ],
-      playStoreUrl: 'https://play.google.com/store/apps/details?id=com.Rndtechnosoft.bhajankirtan',
+      playStoreUrl:
+          'https://play.google.com/store/apps/details?id=com.Rndtechnosoft.bhajankirtan',
       type: ProjectType.published,
     ),
   ];
@@ -219,7 +245,8 @@ class PortfolioData {
     {
       'id': '02',
       'title': 'CRM365',
-      'description': 'Enterprise mobile CRM client built for business workflows.',
+      'description':
+          'Enterprise mobile CRM client built for business workflows.',
       'tag': 'FLUTTER',
       'url': 'https://github.com/Sudhanshu20d',
     },
@@ -236,35 +263,40 @@ class PortfolioData {
   static const List<GitHubRepoModel> githubRepos = [
     GitHubRepoModel(
       name: 'cinebook',
-      description: 'Cinema ticket booking application with interactive seat layout, movie showtimes, and booking confirmation flow.',
+      description:
+          'Cinema ticket booking application with interactive seat layout, movie showtimes, and booking confirmation flow.',
       language: 'Dart',
       url: 'https://github.com/Sudhanshu20d/cinebook',
       badge: 'FLUTTER',
     ),
     GitHubRepoModel(
       name: 'doctor_appointment',
-      description: 'A Flutter doctor appointment booking app with date, slot selection, specialist listings, and confirmation screens.',
+      description:
+          'A Flutter doctor appointment booking app with date, slot selection, specialist listings, and confirmation screens.',
       language: 'Dart / C++',
       url: 'https://github.com/Sudhanshu20d/doctor_appointment',
       badge: 'MOBILE APP',
     ),
     GitHubRepoModel(
       name: 'Flutter---Offline-Database--Sqlite',
-      description: 'State Management, Forms, API Integration, and Local Storage. Practical projects using setState, Provider, Riverpod, HTTP APIs, SharedPreferences, and Hive.',
+      description:
+          'State Management, Forms, API Integration, and Local Storage. Practical projects using setState, Provider, Riverpod, HTTP APIs, SharedPreferences, and Hive.',
       language: 'Dart',
       url: 'https://github.com/Sudhanshu20d/Flutter---Offline-Database--Sqlite',
       badge: 'OFFLINE & SQLITE',
     ),
     GitHubRepoModel(
       name: 'flutter-auth-app',
-      description: 'Flutter authentication application implementing complete login & signup workflows with REST API integration.',
+      description:
+          'Flutter authentication application implementing complete login & signup workflows with REST API integration.',
       language: 'Dart / C++',
       url: 'https://github.com/Sudhanshu20d/flutter-auth-app',
       badge: 'AUTH & APIS',
     ),
     GitHubRepoModel(
       name: 'HabitX',
-      description: 'Habit tracking and daily routine builder mobile application engineered with Flutter & Dart.',
+      description:
+          'Habit tracking and daily routine builder mobile application engineered with Flutter & Dart.',
       language: 'Dart',
       url: 'https://github.com/Sudhanshu20d/HabitX',
       badge: 'FLUTTER',
