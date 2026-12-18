@@ -103,7 +103,7 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
   Future<void> _open(String url) async {
     try {
       final success = await launchUrl(
-        Uri.parse(url),
+        PortfolioData.resolveSiteUri(url),
         mode: LaunchMode.platformDefault,
       );
       if (!success) throw StateError('Unable to open link');
@@ -835,10 +835,14 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
       ),
     );
     if (url == null) return button;
-    final isExternal = url.startsWith('http');
+    final resolvedUri = PortfolioData.resolveSiteUri(url);
+    final isExternal =
+        resolvedUri.scheme == 'http' || resolvedUri.scheme == 'https';
     return Link(
-      uri: Uri.parse(url),
-      target: isExternal ? LinkTarget.blank : LinkTarget.self,
+      uri: resolvedUri,
+      target: isExternal && !url.startsWith('resume')
+          ? LinkTarget.blank
+          : LinkTarget.self,
       builder: (context, followLink) => TextButton(
         onPressed: followLink ?? action,
         style: TextButton.styleFrom(

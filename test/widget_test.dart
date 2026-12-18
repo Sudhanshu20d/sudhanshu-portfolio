@@ -29,6 +29,19 @@ void main() {
     );
     expect(bhajanProject.playStoreUrl, isNotNull);
     expect(bhajanProject.appStoreUrl, isNull);
+
+    final resumeUri = PortfolioData.resolveSiteUri(PortfolioData.resumeUrl);
+    expect(resumeUri.hasScheme, isTrue);
+    expect(resumeUri.path, endsWith('/resume.html'));
+    final resumePdfUri = PortfolioData.resolveSiteUri(
+      PortfolioData.resumePdfUrl,
+    );
+    expect(resumePdfUri.hasScheme, isTrue);
+    expect(resumePdfUri.path, endsWith('/resume.pdf'));
+    expect(
+      PortfolioData.resolveSiteUri('mailto:${PortfolioData.email}').scheme,
+      'mailto',
+    );
   });
 
   const viewports = [

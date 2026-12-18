@@ -24,6 +24,20 @@ class PortfolioData {
   static const String twitterUrl = 'https://x.com/shudhanshu_sd?s=11';
   static const String resumeUrl = 'resume.html';
   static const String resumePdfUrl = 'resume.pdf';
+  static const String siteUrl = 'https://sudhanshu-flutter-portfolio.web.app/';
+
+  /// Resolves relative paths (like `resume.html` or `resume.pdf`) against the
+  /// current HTTP(S) origin so Flutter Web `Link` widgets perform real browser
+  /// navigation instead of pushing an unknown internal Flutter route.
+  static Uri resolveSiteUri(String pathOrUrl) {
+    final parsed = Uri.parse(pathOrUrl);
+    if (parsed.hasScheme) return parsed;
+    final base = Uri.base;
+    if (base.scheme == 'http' || base.scheme == 'https') {
+      return base.resolveUri(parsed);
+    }
+    return Uri.parse(siteUrl).resolveUri(parsed);
+  }
 
   // Images
   static const String portraitAsset = 'assets/images/portrait/sudhanshu.jpg';

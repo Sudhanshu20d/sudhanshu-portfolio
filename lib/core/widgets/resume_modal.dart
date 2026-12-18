@@ -19,7 +19,7 @@ class ResumeModal extends StatelessWidget {
   }
 
   Future<void> _launchUrl(String url) async {
-    final uri = Uri.parse(url);
+    final uri = PortfolioData.resolveSiteUri(url);
     try {
       final launched = await launchUrl(
         uri,
@@ -189,7 +189,7 @@ class ResumeModal extends StatelessWidget {
 
               // Direct Resume HTML & PDF Actions
               Link(
-                uri: Uri.parse(PortfolioData.resumeUrl),
+                uri: PortfolioData.resolveSiteUri(PortfolioData.resumeUrl),
                 target: LinkTarget.self,
                 builder: (context, followLink) => MouseRegion(
                   cursor: SystemMouseCursors.click,
@@ -221,7 +221,7 @@ class ResumeModal extends StatelessWidget {
               const SizedBox(height: 10),
 
               Link(
-                uri: Uri.parse(PortfolioData.resumePdfUrl),
+                uri: PortfolioData.resolveSiteUri(PortfolioData.resumePdfUrl),
                 target: LinkTarget.blank,
                 builder: (context, followLink) => MouseRegion(
                   cursor: SystemMouseCursors.click,
