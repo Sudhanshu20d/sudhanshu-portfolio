@@ -29,10 +29,25 @@ void main() {
         .first;
     final profile = jsonDecode(json) as Map<String, dynamic>;
     expect(profile['@type'], 'ProfilePage');
+    final site = profile['isPartOf'];
+    expect(site['@type'], 'WebSite');
+    expect(site['name'], PortfolioData.name);
+    expect(site['url'], origin);
     final person = profile['mainEntity'] as Map<String, dynamic>;
     expect(person['@type'], 'Person');
     expect(person['name'], PortfolioData.name);
     expect(person['url'], origin);
+    expect(person['image'], '${origin}assets/${PortfolioData.portraitAsset}');
+    final resumePage = jsonDecode(
+      resume
+          .split('<script type="application/ld+json">')
+          .last
+          .split('</script>')
+          .first,
+    );
+    expect(resumePage['url'], '${origin}resume.html');
+    expect(resumePage['about']['@id'], person['@id']);
+    expect(resumePage['isPartOf']['@id'], site['@id']);
     expect(
       person['address']['addressLocality'],
       PortfolioData.location.split(',').first,
@@ -74,6 +89,15 @@ void main() {
       expect('rel="canonical"'.allMatches(html), hasLength(1));
       expect(html, contains('rel="canonical" href="$origin$path"'));
       expect(sitemap, contains('<loc>$origin$path</loc>'));
+      expect(html, contains('property="og:url" content="$origin$path"'));
+      expect(
+        html,
+        contains('property="og:image" content="${origin}share.png"'),
+      );
+      expect(
+        html,
+        contains('name="twitter:image" content="${origin}share.png"'),
+      );
     }
     expect(sitemap, isNot(contains('#')));
     expect(resume, contains('href="resume.pdf" download'));
