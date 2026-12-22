@@ -198,14 +198,18 @@ class _EditorialAppBlockState extends State<_EditorialAppBlock> {
         SizedBox(height: 14),
 
         // Giant Bold Sans Title
-        Text(
-          project.title,
-          style: AppTypography.displayHeading(
-            fontSize: isMobile ? (screenWidth < 360 ? 34 : 42) : 64,
-            color: _hovered ? AppColors.accent : AppColors.textPrimary,
-            fontWeight: FontWeight.w700,
-            letterSpacing: -1.2,
-            height: 1.02,
+        Semantics(
+          container: true,
+          headingLevel: 3,
+          child: Text(
+            project.title,
+            style: AppTypography.displayHeading(
+              fontSize: isMobile ? (screenWidth < 360 ? 34 : 42) : 64,
+              color: _hovered ? AppColors.accent : AppColors.textPrimary,
+              fontWeight: FontWeight.w700,
+              letterSpacing: -1.2,
+              height: 1.02,
+            ),
           ),
         ),
 
@@ -244,9 +248,19 @@ class _EditorialAppBlockState extends State<_EditorialAppBlock> {
           runSpacing: 10,
           children: [
             if (onPlayStoreTap != null)
-              _RectAppButton(text: 'Google Play ↗', onTap: onPlayStoreTap!),
+              _RectAppButton(
+                text: 'Google Play ↗',
+                href: project.playStoreUrl!,
+                label: '${project.title} on Google Play',
+                onTap: onPlayStoreTap!,
+              ),
             if (onAppStoreTap != null)
-              _RectAppButton(text: 'App Store ↗', onTap: onAppStoreTap!),
+              _RectAppButton(
+                text: 'App Store ↗',
+                href: project.appStoreUrl!,
+                label: '${project.title} on the App Store',
+                onTap: onAppStoreTap!,
+              ),
           ],
         ),
       ],
@@ -464,7 +478,14 @@ class _RectAppButton extends StatefulWidget {
   final String text;
   final VoidCallback onTap;
 
-  const _RectAppButton({required this.text, required this.onTap});
+  final String href;
+  final String label;
+  const _RectAppButton({
+    required this.href,
+    required this.label,
+    required this.text,
+    required this.onTap,
+  });
 
   @override
   State<_RectAppButton> createState() => _RectAppButtonState();
@@ -481,6 +502,8 @@ class _RectAppButtonState extends State<_RectAppButton> {
       onExit: (_) => setState(() => _isHovered = false),
       child: AccessibleAction(
         behavior: HitTestBehavior.opaque,
+        href: widget.href,
+        label: widget.label,
         onTap: widget.onTap,
         child: AnimatedContainer(
           duration:

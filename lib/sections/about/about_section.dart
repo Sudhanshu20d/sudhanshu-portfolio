@@ -56,7 +56,7 @@ class AboutSection extends StatelessWidget {
         ),
         TextSpan(
           text:
-              ' developer from Vapi, Gujarat, who cares about how an app feels once it’s in someone’s hand.',
+              ' developer based in Mumbai who cares about how an app feels once it’s in someone’s hand.',
         ),
       ],
     ),
@@ -216,7 +216,7 @@ class AboutSection extends StatelessWidget {
   Widget _buildMetadataSpecsRow({required bool isMobile}) {
     final specs = [
       {'label': 'ROLE', 'value': 'Flutter Developer'},
-      {'label': 'BASED', 'value': 'Vapi / Gujarat, India'},
+      {'label': 'BASED', 'value': PortfolioData.location},
       {'label': 'EDUCATION', 'value': 'BCA Graduate'},
       {'label': 'CURRENT LAB', 'value': PortfolioData.company},
     ];

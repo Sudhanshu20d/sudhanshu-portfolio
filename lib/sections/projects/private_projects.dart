@@ -79,14 +79,18 @@ class PrivateProjectsSection extends StatelessWidget {
                       ),
                     ),
                     SizedBox(width: 16),
-                    TextButton(
-                      onPressed: () => _launchUrl(project['url']!),
-                      child: Text(
-                        'View on GitHub ↗',
-                        style: AppTypography.monoLabel(
-                          fontSize: 12,
-                          color: AppColors.textPrimary,
-                        ).copyWith(fontWeight: FontWeight.w600),
+                    Semantics(
+                      link: true,
+                      linkUrl: Uri.parse(project['url']!),
+                      child: TextButton(
+                        onPressed: () => _launchUrl(project['url']!),
+                        child: Text(
+                          'View on GitHub ↗',
+                          style: AppTypography.monoLabel(
+                            fontSize: 12,
+                            color: AppColors.textPrimary,
+                          ).copyWith(fontWeight: FontWeight.w600),
+                        ),
                       ),
                     ),
                   ],
@@ -234,15 +238,19 @@ class _EditorialListRowState extends State<_EditorialListRow> {
                       ],
                     ),
                     SizedBox(height: 8),
-                    Text(
-                      widget.title,
-                      style: AppTypography.displayHeading(
-                        fontSize: 28,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: -0.8,
-                        color: _isHovered
-                            ? AppColors.accent
-                            : AppColors.textPrimary,
+                    Semantics(
+                      headingLevel: 3,
+                      container: true,
+                      child: Text(
+                        widget.title,
+                        style: AppTypography.displayHeading(
+                          fontSize: 28,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: -0.8,
+                          color: _isHovered
+                              ? AppColors.accent
+                              : AppColors.textPrimary,
+                        ),
                       ),
                     ),
                     SizedBox(height: 8),
@@ -274,15 +282,19 @@ class _EditorialListRowState extends State<_EditorialListRow> {
                     // Title
                     Expanded(
                       flex: 7,
-                      child: Text(
-                        widget.title,
-                        style: AppTypography.displayHeading(
-                          fontSize: 56,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: -1.0,
-                          color: _isHovered
-                              ? AppColors.accent
-                              : AppColors.textPrimary,
+                      child: Semantics(
+                        headingLevel: 3,
+                        container: true,
+                        child: Text(
+                          widget.title,
+                          style: AppTypography.displayHeading(
+                            fontSize: 56,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: -1.0,
+                            color: _isHovered
+                                ? AppColors.accent
+                                : AppColors.textPrimary,
+                          ),
                         ),
                       ),
                     ),

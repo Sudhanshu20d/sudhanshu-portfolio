@@ -81,12 +81,16 @@ class _ContactSectionState extends State<ContactSection> {
           // Small Technical Label: 06 — CONTACT
           Row(
             children: [
-              Text(
-                '06 — CONTACT',
-                style: AppTypography.monoNumber(
-                  fontSize: 12,
-                  color: AppColors.accent,
-                  fontWeight: FontWeight.w600,
+              Semantics(
+                container: true,
+                headingLevel: 2,
+                child: Text(
+                  '06 — CONTACT',
+                  style: AppTypography.monoNumber(
+                    fontSize: 12,
+                    color: AppColors.accent,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ],
@@ -133,6 +137,7 @@ class _ContactSectionState extends State<ContactSection> {
             onEnter: (_) => setState(() => _isTalkHovered = true),
             onExit: (_) => setState(() => _isTalkHovered = false),
             child: AccessibleAction(
+              href: 'mailto:${PortfolioData.email}',
               onTap: () => _launchUrl('mailto:${PortfolioData.email}'),
               child: Container(
                 decoration: BoxDecoration(
@@ -221,21 +226,25 @@ class _ContactSectionState extends State<ContactSection> {
             children: [
               _MinimalSocialLink(
                 label: 'GITHUB',
+                href: PortfolioData.githubUrl,
                 onTap: () => _launchUrl(PortfolioData.githubUrl),
               ),
               Text('|', style: AppTypography.monoLabel()),
               _MinimalSocialLink(
                 label: 'LINKEDIN',
+                href: PortfolioData.linkedinUrl,
                 onTap: () => _launchUrl(PortfolioData.linkedinUrl),
               ),
               Text('|', style: AppTypography.monoLabel()),
               _MinimalSocialLink(
                 label: 'INSTAGRAM',
+                href: PortfolioData.instagramUrl,
                 onTap: () => _launchUrl(PortfolioData.instagramUrl),
               ),
               Text('|', style: AppTypography.monoLabel()),
               _MinimalSocialLink(
                 label: 'X',
+                href: PortfolioData.twitterUrl,
                 onTap: () => _launchUrl(PortfolioData.twitterUrl),
               ),
             ],
@@ -250,7 +259,12 @@ class _MinimalSocialLink extends StatefulWidget {
   final String label;
   final VoidCallback onTap;
 
-  const _MinimalSocialLink({required this.label, required this.onTap});
+  final String href;
+  const _MinimalSocialLink({
+    required this.href,
+    required this.label,
+    required this.onTap,
+  });
 
   @override
   State<_MinimalSocialLink> createState() => _MinimalSocialLinkState();
@@ -266,6 +280,7 @@ class _MinimalSocialLinkState extends State<_MinimalSocialLink> {
       onEnter: (_) => setState(() => _isHovered = true),
       onExit: (_) => setState(() => _isHovered = false),
       child: AccessibleAction(
+        href: widget.href,
         onTap: widget.onTap,
         child: Row(
           mainAxisSize: MainAxisSize.min,

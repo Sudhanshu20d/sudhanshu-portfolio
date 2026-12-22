@@ -77,6 +77,7 @@ class MobileNavbar extends StatelessWidget {
               SizedBox(
                 height: 40,
                 child: AccessibleAction(
+                  href: 'resume.html',
                   onTap: onResumeTap,
                   child: Container(
                     alignment: Alignment.center,
@@ -187,6 +188,7 @@ class MobileDrawer extends StatelessWidget {
                     _DrawerLink(
                       number: '01',
                       label: 'Index',
+                      href: '#hero',
                       onTap: () {
                         onClose();
                         onNavTap('hero');
@@ -195,6 +197,7 @@ class MobileDrawer extends StatelessWidget {
                     _DrawerLink(
                       number: '02',
                       label: 'Apps',
+                      href: '#apps',
                       onTap: () {
                         onClose();
                         onNavTap('apps');
@@ -203,6 +206,7 @@ class MobileDrawer extends StatelessWidget {
                     _DrawerLink(
                       number: '03',
                       label: 'Projects',
+                      href: '#projects',
                       onTap: () {
                         onClose();
                         onNavTap('projects');
@@ -211,6 +215,7 @@ class MobileDrawer extends StatelessWidget {
                     _DrawerLink(
                       number: '04',
                       label: 'About',
+                      href: '#about',
                       onTap: () {
                         onClose();
                         onNavTap('about');
@@ -219,6 +224,7 @@ class MobileDrawer extends StatelessWidget {
                     _DrawerLink(
                       number: '05',
                       label: 'Experience',
+                      href: '#experience',
                       onTap: () {
                         onClose();
                         onNavTap('experience');
@@ -227,6 +233,7 @@ class MobileDrawer extends StatelessWidget {
                     _DrawerLink(
                       number: '06',
                       label: 'Contact',
+                      href: '#contact',
                       onTap: () {
                         onClose();
                         onNavTap('contact');
@@ -266,6 +273,7 @@ class MobileDrawer extends StatelessWidget {
                             cursor: SystemMouseCursors.click,
                             child: AccessibleAction(
                               behavior: HitTestBehavior.opaque,
+                              href: 'resume.html',
                               onTap: () {
                                 onClose();
                                 onResumeTap();
@@ -306,11 +314,13 @@ class MobileDrawer extends StatelessWidget {
 class _DrawerLink extends StatelessWidget {
   final String number;
   final String label;
+  final String href;
   final VoidCallback onTap;
 
   const _DrawerLink({
     required this.number,
     required this.label,
+    required this.href,
     required this.onTap,
   });
 
@@ -320,6 +330,7 @@ class _DrawerLink extends StatelessWidget {
       padding: EdgeInsets.symmetric(vertical: 10),
       child: AccessibleAction(
         behavior: HitTestBehavior.opaque,
+        href: href,
         onTap: onTap,
         child: Row(
           children: [

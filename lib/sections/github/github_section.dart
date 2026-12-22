@@ -127,7 +127,7 @@ class GitHubSection extends StatelessWidget {
                     SizedBox(width: 8),
                     Flexible(
                       child: Text(
-                        '${PortfolioData.githubUsername}@vapi:~',
+                        '${PortfolioData.githubUsername}@mumbai:~',
                         style: AppTypography.monoNumber(
                           fontSize: 10,
                           color: AppColors.accent,
@@ -188,6 +188,7 @@ class GitHubSection extends StatelessWidget {
         // 3. Clean Editorial Repository Rows (1-2 lines per repo)
         ...PortfolioData.githubRepos.map((repo) {
           return _MobileRepoItem(
+            href: repo.url,
             name: repo.name,
             tag: repo.badge,
             description: getMobileDescription(repo.name, repo.description),
@@ -298,7 +299,7 @@ class GitHubSection extends StatelessWidget {
                   ],
                 ),
                 Text(
-                  '${PortfolioData.githubUsername}@vapi:~',
+                  '${PortfolioData.githubUsername}@mumbai:~',
                   style: AppTypography.monoNumber(
                     fontSize: 10.5,
                     color: AppColors.accent,
@@ -386,7 +387,7 @@ class GitHubSection extends StatelessWidget {
     final fields = [
       {'key': 'login', 'val': PortfolioData.githubUsername},
       {'key': 'name', 'val': PortfolioData.name},
-      {'key': 'role', 'val': 'Flutter Developer (Android & iOS)'},
+      {'key': 'role', 'val': 'Flutter Developer (Android, iOS & web)'},
       {'key': 'company', 'val': PortfolioData.company},
       {'key': 'location', 'val': PortfolioData.location},
       {'key': 'url', 'val': PortfolioData.githubUrl},
@@ -495,7 +496,9 @@ class _MobileRepoItem extends StatefulWidget {
   final String description;
   final VoidCallback onTap;
 
+  final String href;
   const _MobileRepoItem({
+    required this.href,
     required this.name,
     required this.tag,
     required this.description,
@@ -517,6 +520,7 @@ class _MobileRepoItemState extends State<_MobileRepoItem> {
       onExit: (_) => setState(() => _isHovered = false),
       child: AccessibleAction(
         behavior: HitTestBehavior.opaque,
+        href: widget.href,
         onTap: widget.onTap,
         child: Container(
           padding: EdgeInsets.symmetric(vertical: 14.0, horizontal: 4.0),
@@ -606,6 +610,7 @@ class _DesktopRepoRowState extends State<_DesktopRepoRow> {
       onExit: (_) => setState(() => _isHovered = false),
       child: AccessibleAction(
         behavior: HitTestBehavior.opaque,
+        href: widget.repo.url,
         onTap: () => _launchUrl(widget.repo.url),
         child: AnimatedContainer(
           duration:
@@ -685,6 +690,7 @@ class _RectGithubButtonState extends State<_RectGithubButton> {
       onExit: (_) => setState(() => _isHovered = false),
       child: AccessibleAction(
         behavior: HitTestBehavior.opaque,
+        href: PortfolioData.githubUrl,
         onTap: widget.onTap,
         child: AnimatedContainer(
           duration:

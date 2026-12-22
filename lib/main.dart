@@ -1,13 +1,19 @@
-import 'core/widgets/difference_header.dart';
-import 'core/animations/scroll_reveal.dart';
-import 'package:flutter/material.dart';
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
+import 'package:flutter_web_plugins/url_strategy.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
+
 import 'core/animations/cursor_spotlight.dart';
 import 'core/animations/marquee_strip.dart';
+import 'core/animations/scroll_reveal.dart';
 import 'core/constants/portfolio_data.dart';
+import 'core/navigation/section_history.dart' as history;
 import 'core/theme/app_colors.dart';
+import 'core/widgets/difference_header.dart';
 import 'core/widgets/resume_modal.dart';
 import 'sections/about/about_section.dart';
 import 'sections/contact/contact_section.dart';
@@ -22,7 +28,9 @@ import 'sections/projects/private_projects.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(PortfolioApp());
+  // These fragments identify sections of one document, not Navigator routes.
+  if (kIsWeb) setUrlStrategy(null);
+  runApp(const PortfolioApp());
 }
 
 class PortfolioApp extends StatefulWidget {
@@ -57,7 +65,7 @@ class _PortfolioAppState extends State<PortfolioApp>
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Sudhanshu Singh — Flutter Developer',
+      title: PortfolioData.pageTitle,
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         brightness: AppColors.isLight ? Brightness.light : Brightness.dark,
@@ -85,23 +93,48 @@ class PortfolioHomePage extends StatefulWidget {
 class _PortfolioHomePageState extends State<PortfolioHomePage> {
   final ScrollController _scrollController = ScrollController();
   Offset _mousePosition = Offset.zero;
+  StreamSubscription<String>? _historySubscription;
   bool _isScrolled = false;
   double _scrollProgress = 0.0;
   String _activeSection = 'hero';
   bool _isMobileMenuOpen = false;
 
-  // Global Keys for smooth scrolling
-  final GlobalKey _heroKey = GlobalKey();
-  final GlobalKey _appsKey = GlobalKey();
-  final GlobalKey _projectsKey = GlobalKey();
-  final GlobalKey _aboutKey = GlobalKey();
-  final GlobalKey _experienceKey = GlobalKey();
-  final GlobalKey _contactKey = GlobalKey();
+  final _sections = {
+    for (final id in [
+      'hero',
+      'apps',
+      'projects',
+      'about',
+      'experience',
+      'contact',
+    ])
+      id: GlobalKey(),
+  };
 
   @override
   void initState() {
     super.initState();
     _scrollController.addListener(_onScroll);
+    if (kIsWeb) {
+      _historySubscription = history.sectionChanges.listen(_restoreSection);
+      if (history.currentSection != 'hero') {
+        WidgetsBinding.instance.addPostFrameCallback(
+          (_) => _openInitialSection(),
+        );
+      }
+    }
+  }
+
+  Future<void> _openInitialSection() async {
+    // Wait for bundled fonts to settle before measuring the sections above us.
+    await GoogleFonts.pendingFonts();
+    await WidgetsBinding.instance.endOfFrame;
+    if (mounted) _restoreSection(history.currentSection);
+  }
+
+  void _restoreSection(String section) {
+    if (_isMobileMenuOpen) setState(() => _isMobileMenuOpen = false);
+    _scrollToSection(section, fromHistory: true);
   }
 
   void _onScroll() {
@@ -121,72 +154,36 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
   }
 
   void _detectActiveSection() {
-    final sections = {
-      'hero': _heroKey,
-      'apps': _appsKey,
-      'projects': _projectsKey,
-      'about': _aboutKey,
-      'experience': _experienceKey,
-      'contact': _contactKey,
-    };
     String active = 'hero';
-    for (final entry in sections.entries) {
+    for (final entry in _sections.entries) {
       final box = entry.value.currentContext?.findRenderObject();
-      if (box is RenderBox && box.localToGlobal(Offset.zero).dy <= 160)
+      if (box is RenderBox && box.localToGlobal(Offset.zero).dy <= 160) {
         active = entry.key;
+      }
     }
     if (_activeSection != active) setState(() => _activeSection = active);
   }
 
-  void _scrollToSection(String section) {
-    GlobalKey? targetKey;
-    switch (section) {
-      case 'hero':
-        targetKey = _heroKey;
-        break;
-      case 'apps':
-        targetKey = _appsKey;
-        break;
-      case 'projects':
-        targetKey = _projectsKey;
-        break;
-      case 'about':
-        targetKey = _aboutKey;
-        break;
-      case 'experience':
-        targetKey = _experienceKey;
-        break;
-      case 'contact':
-        targetKey = _contactKey;
-        break;
-    }
+  void _scrollToSection(String section, {bool fromHistory = false}) {
+    final box = _sections[section]?.currentContext?.findRenderObject();
+    if (box is! RenderBox || !_scrollController.hasClients) return;
+    if (!fromHistory) history.pushSection(section);
 
-    if (targetKey != null && targetKey.currentContext != null) {
-      final box = targetKey.currentContext!.findRenderObject() as RenderBox;
-      final headerHeight = MediaQuery.paddingOf(context).top + 80;
-      final target =
-          (_scrollController.offset +
-                  box.localToGlobal(Offset.zero).dy -
-                  headerHeight)
-              .clamp(0.0, _scrollController.position.maxScrollExtent);
+    final headerHeight = MediaQuery.paddingOf(context).top + 80;
+    final target =
+        (_scrollController.offset +
+                box.localToGlobal(Offset.zero).dy -
+                headerHeight)
+            .clamp(0.0, _scrollController.position.maxScrollExtent);
+    if (fromHistory || MediaQuery.disableAnimationsOf(context)) {
+      _scrollController.jumpTo(target);
+    } else {
       _scrollController.animateTo(
         target,
-        duration: MediaQuery.disableAnimationsOf(context)
-            ? Duration.zero
-            : Duration(milliseconds: 700),
+        duration: Duration(milliseconds: section == 'hero' ? 800 : 700),
         curve: Curves.easeInOutCubic,
       );
     }
-  }
-
-  void _scrollToTop() {
-    _scrollController.animateTo(
-      0,
-      duration: MediaQuery.disableAnimationsOf(context)
-          ? Duration.zero
-          : Duration(milliseconds: 800),
-      curve: Curves.easeInOutCubic,
-    );
   }
 
   Future<void> _launchUrl(String url) async {
@@ -198,6 +195,7 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
 
   @override
   void dispose() {
+    _historySubscription?.cancel();
     _scrollController.removeListener(_onScroll);
     _scrollController.dispose();
     super.dispose();
@@ -242,7 +240,7 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
 
                       // Hero Section / Index
                       Container(
-                        key: _heroKey,
+                        key: _sections['hero'],
                         child: HeroSection(
                           mousePosition: _mousePosition,
                           onViewProjectsTap: () => _scrollToSection('apps'),
@@ -260,25 +258,25 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
 
                       // 01. Apps (Vapi Startup Community, Bhajan & Kirtan)
                       Container(
-                        key: _appsKey,
+                        key: _sections['apps'],
                         child: ScrollReveal(child: FeaturedProjectsSection()),
                       ),
 
                       // 02. Selected Projects (Animal Pop Kids, CRM365, Saifee Milk)
                       Container(
-                        key: _projectsKey,
+                        key: _sections['projects'],
                         child: ScrollReveal(child: PrivateProjectsSection()),
                       ),
 
                       // 03. About Section
                       Container(
-                        key: _aboutKey,
+                        key: _sections['about'],
                         child: ScrollReveal(child: AboutSection()),
                       ),
 
                       // 04. Experience Section
                       Container(
-                        key: _experienceKey,
+                        key: _sections['experience'],
                         child: ScrollReveal(child: ExperienceSection()),
                       ),
 
@@ -287,13 +285,13 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
 
                       // 06. Contact Section
                       Container(
-                        key: _contactKey,
+                        key: _sections['contact'],
                         child: ScrollReveal(child: ContactSection()),
                       ),
 
                       // Footer
                       FooterSection(
-                        onScrollToTop: _scrollToTop,
+                        onScrollToTop: () => _scrollToSection('hero'),
                         onNavTap: _scrollToSection,
                       ),
                     ],

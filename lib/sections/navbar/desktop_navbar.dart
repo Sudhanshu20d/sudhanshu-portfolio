@@ -52,6 +52,7 @@ class DesktopNavbar extends StatelessWidget {
               MouseRegion(
                 cursor: SystemMouseCursors.click,
                 child: AccessibleAction(
+                  href: '#hero',
                   onTap: () => onNavTap('hero'),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -96,36 +97,42 @@ class DesktopNavbar extends StatelessWidget {
               // Right: Editorial Minimal Nav Links
               _MinimalNavLink(
                 label: 'Index',
+                href: '#hero',
                 isActive: activeSection == 'hero',
                 onTap: () => onNavTap('hero'),
               ),
               SizedBox(width: screenWidth < 1120 ? 14 : 24),
               _MinimalNavLink(
                 label: 'Apps',
+                href: '#apps',
                 isActive: activeSection == 'apps',
                 onTap: () => onNavTap('apps'),
               ),
               SizedBox(width: screenWidth < 1120 ? 14 : 24),
               _MinimalNavLink(
                 label: 'Projects',
+                href: '#projects',
                 isActive: activeSection == 'projects',
                 onTap: () => onNavTap('projects'),
               ),
               SizedBox(width: screenWidth < 1120 ? 14 : 24),
               _MinimalNavLink(
                 label: 'About',
+                href: '#about',
                 isActive: activeSection == 'about',
                 onTap: () => onNavTap('about'),
               ),
               SizedBox(width: screenWidth < 1120 ? 14 : 24),
               _MinimalNavLink(
                 label: 'Experience',
+                href: '#experience',
                 isActive: activeSection == 'experience',
                 onTap: () => onNavTap('experience'),
               ),
               SizedBox(width: screenWidth < 1120 ? 14 : 24),
               _MinimalNavLink(
                 label: 'Contact',
+                href: '#contact',
                 isActive: activeSection == 'contact',
                 onTap: () => onNavTap('contact'),
               ),
@@ -144,11 +151,13 @@ class DesktopNavbar extends StatelessWidget {
 
 class _MinimalNavLink extends StatefulWidget {
   final String label;
+  final String href;
   final bool isActive;
   final VoidCallback onTap;
 
   const _MinimalNavLink({
     required this.label,
+    required this.href,
     required this.isActive,
     required this.onTap,
   });
@@ -169,6 +178,7 @@ class _MinimalNavLinkState extends State<_MinimalNavLink> {
       onEnter: (_) => setState(() => _isHovered = true),
       onExit: (_) => setState(() => _isHovered = false),
       child: AccessibleAction(
+        href: widget.href,
         onTap: widget.onTap,
         child: AnimatedContainer(
           duration: MediaQuery.disableAnimationsOf(context)
@@ -218,6 +228,7 @@ class _MinimalCvButtonState extends State<_MinimalCvButton> {
       onEnter: (_) => setState(() => _isHovered = true),
       onExit: (_) => setState(() => _isHovered = false),
       child: AccessibleAction(
+        href: 'resume.html',
         onTap: widget.onTap,
         child: AnimatedContainer(
           duration:

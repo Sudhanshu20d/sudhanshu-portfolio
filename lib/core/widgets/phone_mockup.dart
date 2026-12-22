@@ -43,8 +43,9 @@ class _PhoneMockupState extends State<PhoneMockup> {
     _autoScrollTimer = Timer.periodic(Duration(milliseconds: 40), (timer) {
       if (!_scrollController.hasClients ||
           !mounted ||
-          MediaQuery.disableAnimationsOf(context))
+          MediaQuery.disableAnimationsOf(context)) {
         return;
+      }
       final max = _scrollController.position.maxScrollExtent;
       if (max <= 0) return;
 

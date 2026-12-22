@@ -180,49 +180,55 @@ class _HeroSectionState extends State<HeroSection>
               // Huge Headline:
               // Sudhanshu
               // Singh Flutter Developer
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    LetterReveal(
-                      'Sudhanshu',
-                      style: AppTypography.displayHeading(
-                        fontSize: 112,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.textPrimary,
-                        letterSpacing: -5.6,
-                        height: 0.95,
+              Semantics(
+                container: true,
+                headingLevel: 1,
+                label: PortfolioData.pageTitle,
+                excludeSemantics: true,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      LetterReveal(
+                        'Sudhanshu',
+                        style: AppTypography.displayHeading(
+                          fontSize: 112,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.textPrimary,
+                          letterSpacing: -5.6,
+                          height: 0.95,
+                        ),
                       ),
-                    ),
-                    SizedBox(height: 6),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.baseline,
-                      textBaseline: TextBaseline.alphabetic,
-                      children: [
-                        LetterReveal(
-                          'Singh',
-                          style: AppTypography.displayHeading(
-                            fontSize: 112,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.textPrimary,
-                            letterSpacing: -5.6,
-                            height: 0.95,
+                      SizedBox(height: 6),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.baseline,
+                        textBaseline: TextBaseline.alphabetic,
+                        children: [
+                          LetterReveal(
+                            'Singh',
+                            style: AppTypography.displayHeading(
+                              fontSize: 112,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.textPrimary,
+                              letterSpacing: -5.6,
+                              height: 0.95,
+                            ),
                           ),
-                        ),
-                        SizedBox(width: 24),
-                        Text(
-                          'Flutter Developer',
-                          style: AppTypography.editorialItalic(
-                            fontSize: 48,
-                            color: AppColors.accent,
-                            fontWeight: FontWeight.w400,
+                          SizedBox(width: 24),
+                          Text(
+                            'Flutter Developer',
+                            style: AppTypography.editorialItalic(
+                              fontSize: 48,
+                              color: AppColors.accent,
+                              fontWeight: FontWeight.w400,
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
-                  ],
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
 
@@ -265,16 +271,19 @@ class _HeroSectionState extends State<HeroSection>
                   _EditorialRectButton(
                     text: 'View Projects ↓',
                     isPrimary: true,
+                    href: '#apps',
                     onTap: widget.onViewProjectsTap,
                   ),
                   _EditorialRectButton(
                     text: 'RESUME ↗',
                     isPrimary: false,
+                    href: 'resume.html',
                     onTap: widget.onResumeTap,
                   ),
                   _EditorialRectButton(
                     text: 'GitHub ↗',
                     isPrimary: false,
+                    href: PortfolioData.githubUrl,
                     onTap: widget.onGithubTap,
                   ),
                 ],
@@ -302,42 +311,48 @@ class _HeroSectionState extends State<HeroSection>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // Huge Scaled Headline
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: Alignment.centerLeft,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              LetterReveal(
-                'Sudhanshu',
-                style: AppTypography.displayHeading(
-                  fontSize: 56,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.textPrimary,
-                  letterSpacing: -1.5,
-                  height: 0.95,
+        Semantics(
+          container: true,
+          headingLevel: 1,
+          label: PortfolioData.pageTitle,
+          excludeSemantics: true,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                LetterReveal(
+                  'Sudhanshu',
+                  style: AppTypography.displayHeading(
+                    fontSize: 56,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textPrimary,
+                    letterSpacing: -1.5,
+                    height: 0.95,
+                  ),
                 ),
-              ),
-              SizedBox(height: 4),
-              LetterReveal(
-                'Singh',
-                style: AppTypography.displayHeading(
-                  fontSize: 56,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.textPrimary,
-                  letterSpacing: -1.5,
-                  height: 0.95,
+                SizedBox(height: 4),
+                LetterReveal(
+                  'Singh',
+                  style: AppTypography.displayHeading(
+                    fontSize: 56,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textPrimary,
+                    letterSpacing: -1.5,
+                    height: 0.95,
+                  ),
                 ),
-              ),
-              SizedBox(height: 6),
-              Text(
-                'Flutter Developer',
-                style: AppTypography.editorialItalic(
-                  fontSize: 32,
-                  color: AppColors.accent,
+                SizedBox(height: 6),
+                Text(
+                  'Flutter Developer',
+                  style: AppTypography.editorialItalic(
+                    fontSize: 32,
+                    color: AppColors.accent,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
 
@@ -371,16 +386,19 @@ class _HeroSectionState extends State<HeroSection>
             _EditorialRectButton(
               text: 'View Projects ↓',
               isPrimary: true,
+              href: '#apps',
               onTap: widget.onViewProjectsTap,
             ),
             _EditorialRectButton(
               text: 'RESUME ↗',
               isPrimary: false,
+              href: 'resume.html',
               onTap: widget.onResumeTap,
             ),
             _EditorialRectButton(
               text: 'GitHub ↗',
               isPrimary: false,
+              href: PortfolioData.githubUrl,
               onTap: widget.onGithubTap,
             ),
           ],
@@ -429,7 +447,7 @@ class _HeroSectionState extends State<HeroSection>
                 child: ClipRect(
                   child: Image.asset(
                     PortfolioData.portraitAsset,
-                    semanticLabel: PortfolioData.name,
+                    semanticLabel: 'Portrait of ${PortfolioData.name}',
                     fit: BoxFit.cover,
                     filterQuality: FilterQuality.high,
                     alignment: Alignment.topCenter,
@@ -460,11 +478,13 @@ class _EditorialRectButton extends StatefulWidget {
   final String text;
   final bool isPrimary;
   final VoidCallback onTap;
+  final String href;
 
   const _EditorialRectButton({
     required this.text,
     this.isPrimary = false,
     required this.onTap,
+    required this.href,
   });
 
   @override
@@ -492,6 +512,7 @@ class _EditorialRectButtonState extends State<_EditorialRectButton> {
       onExit: (_) => setState(() => _isHovered = false),
       child: AccessibleAction(
         behavior: HitTestBehavior.opaque,
+        href: widget.href,
         onTap: widget.onTap,
         child: AnimatedContainer(
           duration:

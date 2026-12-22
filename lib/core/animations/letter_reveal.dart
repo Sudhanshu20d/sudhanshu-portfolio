@@ -32,7 +32,6 @@ class _LetterRevealState extends State<LetterReveal>
     final reduced = MediaQuery.disableAnimationsOf(context);
     return Semantics(
       label: widget.text,
-      header: true,
       child: ExcludeSemantics(
         child: ClipRect(
           child: AnimatedBuilder(

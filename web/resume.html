@@ -3,7 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Sudhanshu Singh — Resume</title>
+  <title>Flutter Developer Résumé — Sudhanshu Singh | Mumbai, India</title>
+  <meta name="description" content="Read Sudhanshu Singh’s Flutter developer résumé, including work experience, published Android and iOS apps, technical skills and education. Download the PDF.">
+  <link rel="canonical" href="https://sudhanshu-flutter-portfolio.web.app/resume.html">
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="portfolio.css">
   <style>
     :root{color-scheme:dark light;--bg:#0b0b0c;--text:#ededed;--line:#222225;--accent:#ff4b1f}
     @media(prefers-color-scheme:light){:root{--bg:#efefec;--text:#0b0b0c;--line:#ccc}}
@@ -16,12 +21,56 @@
 </head>
 <body>
   <header><h1>Sudhanshu Singh — Resume</h1><nav aria-label="Resume actions"><a href="./">Portfolio</a><a href="resume.pdf" download="Sudhanshu_Singh_Flutter_Developer_Resume.pdf">Download PDF ↗</a></nav></header>
-  <p id="status" role="status">Loading your resume…</p>
-  <main id="pages" aria-label="Resume PDF pages"></main>
+  <p id="status" role="status"><a href="resume.pdf">Open PDF</a></p>
+  <main>
+    <div id="pages" aria-label="Resume PDF pages"></div>
+    <details class="document">
+      <summary style="cursor:pointer">Read résumé as text</summary>
+      <div>
+      <p>Mumbai, India · <a href="mailto:about.sudhanshu@gmail.com">about.sudhanshu@gmail.com</a> ·
+        <a href="https://github.com/Sudhanshu20d">GitHub</a> ·
+        <a href="https://www.linkedin.com/in/sudhanshu-singh-0a4822278/">LinkedIn</a></p>
+      <p>I build cross-platform apps with Flutter and Dart. My work includes shipping Android and iOS releases, connecting apps to REST APIs and fixing production issues.</p>
+      <section>
+        <h2>Experience</h2>
+        <h3>RND Technosoft · Flutter Developer Associate</h3>
+        <p class="eyebrow">April 2026 – Present · Full-time</p>
+        <p>I build reusable screens for client apps, connect REST APIs, manage state with Riverpod and Provider, and handle local storage. I also investigate bugs reported in Jira and prepare releases.</p>
+        <h3>AGB Software · Freelance Flutter App Developer</h3>
+        <p>I work on Flutter mobile applications for AGB Software.</p>
+        <h3>Suess Innovative · Flutter Developer</h3>
+        <p>I previously worked on mobile interfaces and navigation, Firebase integration, local databases, testing and debugging.</p>
+      </section>
+      <section>
+        <h2>Published apps</h2>
+        <h3>StartupVapi Community</h3>
+        <p>I built the Android and iOS implementations, including one-time password sign-in, API integration and the Studio video feed.</p>
+        <h3>Bhajan &amp; Kirtan</h3>
+        <p>I integrated playlist and song APIs, managed state with Riverpod and used Hive to save subscription information locally.</p>
+        <h3>AGB Courier &amp; Cargo Service</h3>
+        <p>I worked on the app’s modular Flutter structure, login screens and API integration for courier operations.</p>
+        <a href="./#apps">View apps and store links ↗</a>
+      </section>
+      <section>
+        <h2>Technical skills</h2>
+        <p><strong>Development</strong> · Flutter, Dart, Android, iOS, web, Riverpod and Provider</p>
+        <p><strong>APIs and storage</strong> · REST, JSON, Firebase, Supabase, Hive, SQLite and SharedPreferences</p>
+        <p><strong>Tools and releases</strong> · Git, GitHub, Jira, Postman, Android Studio, VS Code, app signing, Google Play Console and App Store submission</p>
+      </section>
+      <section>
+        <h2>Education</h2>
+        <p>Bachelor of Computer Applications (BCA), SSR College of Arts, Commerce &amp; Science, Silvassa · 2024</p>
+        <h2>Languages</h2>
+        <p>English, Hindi and Gujarati</p>
+      </section>
+      </div>
+    </details>
+  </main>
   <script type="module">
     import {getDocument, GlobalWorkerOptions} from './pdfjs/pdf.js';
     GlobalWorkerOptions.workerSrc = './pdfjs/pdf.worker.js';
     const status = document.getElementById('status');
+    status.textContent = 'Loading your resume…';
     const pages = document.getElementById('pages');
     try {
       // Rendering the original PDF avoids browser PDF-plugin and MIME differences.

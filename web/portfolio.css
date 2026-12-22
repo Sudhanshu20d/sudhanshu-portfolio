@@ -1,0 +1,73 @@
+@font-face {
+  font-family: "Portfolio Grotesk";
+  src: url("assets/assets/fonts/SpaceGrotesk-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Portfolio Grotesk";
+  src: url("assets/assets/fonts/SpaceGrotesk-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark light;
+  --background: #0b0b0c;
+  --text: #ededed;
+  --muted: #b4b4ba;
+  --lines: #303034;
+  --accent: #ff4b1f;
+  --highlight: #ff704b;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --background: #efefec;
+    --text: #0b0b0c;
+    --muted: #49494e;
+    --lines: #ccc;
+    --highlight: #b02b09;
+  }
+}
+body.document { margin: 0; }
+.document :focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+/* The engine takes over the viewport during initialization. Keep the HTML
+   independently scrollable until the first Flutter frame is visible. */
+#portfolio { position: fixed; inset: 0; overflow: auto; z-index: 1; }
+.document {
+  color: var(--text);
+  background: var(--background);
+  font: 1.125rem/1.6 "Portfolio Grotesk", system-ui, sans-serif;
+  overflow-wrap: anywhere;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.document *, .document { box-sizing: border-box; }
+.document .sheet { width: min(90%, 1130px); margin: auto; padding: 2rem 0 5rem; }
+.document nav, .document .links { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.6rem; }
+.document nav, .document .eyebrow {
+  font: 0.875rem/1.6 ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.document .brand { margin-right: auto; font: bold 1.8rem/1 "Portfolio Grotesk", sans-serif; text-decoration: none; }
+.document a { color: var(--text); text-underline-offset: 0.3em; text-decoration-color: var(--accent); }
+.document a:hover, .document h1 span, .document .eyebrow { color: var(--highlight); }
+.document h1, .document h2, .document h3 { line-height: 1.12; letter-spacing: -0.04em; margin: 0.6em 0 0.35em; }
+.document h1 { font-size: clamp(2.25rem, 7vw, 5.8rem); }
+.document h1 span { display: block; font-size: 0.48em; margin-top: 0.4em; }
+.document h2 { font-size: clamp(1.8rem, 5vw, 3.1rem); }
+.document h3 { font-size: 1.55rem; }
+.document p, .document ul { color: var(--muted); max-width: 68ch; margin: 0.7em 0 1.2em; }
+.document ul { padding-left: 1.2em; }
+.document li { margin: 0.7em 0; }
+.document main > section { border-top: 1px solid var(--lines); margin-top: 2.5rem; padding-top: 1.2rem; }
+.document .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2rem; }
+#hero { display: grid; grid-template-columns: 1fr 32%; gap: 5%; align-items: center; padding-block: 4rem; }
+#hero img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; border: 1px solid var(--lines); padding: 0.6rem; }
+@media (max-width: 700px) {
+  #hero { display: block; padding-block: 1rem; }
+  #hero img { margin-top: 2rem; width: min(100%, 22rem); }
+  .document nav { gap: 1rem; font-size: 0.8rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #portfolio { scroll-behavior: smooth; }
+}

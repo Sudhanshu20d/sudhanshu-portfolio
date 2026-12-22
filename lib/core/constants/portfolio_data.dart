@@ -10,7 +10,9 @@ class PortfolioData {
   static const String monogram = 'SD';
   static const String role = 'Flutter Developer • Mobile App Developer';
   static const String headline = 'CRAFTING RESILIENT MOBILE EXPERIENCES';
-  static const String location = 'Vapi, Gujarat, India';
+  static const String location = 'Mumbai, India';
+  static const String pageTitle =
+      'Sudhanshu Singh — Flutter Developer in Mumbai';
   static const String company = 'RND Technosoft';
   static const String previousCompany = 'Suess Innovative';
   static const String email = 'about.sudhanshu@gmail.com';
@@ -33,7 +35,7 @@ class PortfolioData {
   // Metadata pills
   static const List<String> heroPills = [
     'Flutter Developer',
-    'Vapi / Gujarat / India',
+    'Mumbai / India',
     'Available for Freelance',
     '2026 Portfolio',
   ];
@@ -43,7 +45,7 @@ class PortfolioData {
       'I build production-ready Flutter applications focused on performance, clean architecture, scalable APIs and delightful user experience.';
 
   static const String aboutBio =
-      'I build cross-platform mobile apps for Android and iOS using Flutter and Dart. I work full-time at RND Technosoft, take on freelance projects with AGB Software, and previously worked at Suess Innovative. My focus is on responsive interfaces, clean architecture, and dependable mobile experiences.';
+      'I build Android, iOS and web apps with Flutter, Dart, Firebase and Supabase. I work full-time at RND Technosoft, take on freelance projects with AGB Software, and previously worked at Suess Innovative. I’m open to freelance work and Flutter developer roles.';
 
   // Experience Timeline
   static const List<ExperienceModel> experiences = [

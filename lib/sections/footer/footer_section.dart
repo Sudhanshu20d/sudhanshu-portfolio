@@ -71,6 +71,7 @@ class FooterSection extends StatelessWidget {
               MouseRegion(
                 cursor: SystemMouseCursors.click,
                 child: AccessibleAction(
+                  href: '#hero',
                   onTap: onScrollToTop,
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -100,7 +101,7 @@ class FooterSection extends StatelessWidget {
           SizedBox(height: 40),
 
           Text(
-            '${PortfolioData.location.toUpperCase()}  |  —° N, —° E',
+            PortfolioData.location.toUpperCase(),
             style: AppTypography.monoLabel(fontSize: 10),
           ),
           SizedBox(height: 16),

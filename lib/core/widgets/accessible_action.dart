@@ -6,9 +6,13 @@ class AccessibleAction extends StatefulWidget {
   final VoidCallback? onTap;
   final HitTestBehavior behavior;
   final Widget child;
+  final String? href;
+  final String? label;
   const AccessibleAction({
     super.key,
     this.onTap,
+    this.href,
+    this.label,
     this.behavior = HitTestBehavior.opaque,
     required this.child,
   });
@@ -33,7 +37,11 @@ class _AccessibleActionState extends State<AccessibleAction> {
       ),
     },
     child: Semantics(
-      button: true,
+      label: widget.label,
+      excludeSemantics: widget.label != null,
+      button: widget.href == null,
+      link: widget.href != null,
+      linkUrl: widget.href == null ? null : Uri.parse(widget.href!),
       enabled: widget.onTap != null,
       onTap: widget.onTap,
       child: Container(

@@ -47,11 +47,15 @@ class SectionTitle extends StatelessWidget {
             ),
             SizedBox(width: isMobile ? 12 : 18),
             Flexible(
-              child: Text(
-                title,
-                style: AppTypography.sectionTitle(
-                  fontSize: isMobile ? (screenWidth < 360 ? 30 : 38) : 56,
-                  italic: isItalic,
+              child: Semantics(
+                container: true,
+                headingLevel: 2,
+                child: Text(
+                  title,
+                  style: AppTypography.sectionTitle(
+                    fontSize: isMobile ? (screenWidth < 360 ? 30 : 38) : 56,
+                    italic: isItalic,
+                  ),
                 ),
               ),
             ),

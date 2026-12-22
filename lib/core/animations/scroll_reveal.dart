@@ -17,8 +17,9 @@ class _ScrollRevealState extends State<ScrollReveal> {
     return VisibilityDetector(
       key: ValueKey(this),
       onVisibilityChanged: (info) {
-        if (!_visible && info.visibleFraction > 0 && mounted)
+        if (!_visible && info.visibleFraction > 0 && mounted) {
           setState(() => _visible = true);
+        }
       },
       child: AnimatedOpacity(
         opacity: _visible || reduced ? 1 : 0,

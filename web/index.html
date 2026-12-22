@@ -1,42 +1,63 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
+  <meta charset="utf-8">
   <base href="$FLUTTER_BASE_HREF">
-
-  <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Sudhanshu Singh — Flutter Developer • Mobile App Developer. Handcrafted production mobile applications. Vapi, Gujarat, India.">
+  <title>Sudhanshu Singh — Flutter Developer in Mumbai</title>
+  <meta name="description" content="Sudhanshu Singh is a Flutter developer in Mumbai building Android, iOS and web apps with Dart, Firebase and Supabase. View my apps, projects and experience.">
+  <link rel="canonical" href="https://sudhanshu-flutter-portfolio.web.app/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Sudhanshu Singh">
+  <meta property="og:title" content="Sudhanshu Singh — Flutter Developer in Mumbai">
+  <meta property="og:description" content="Explore my published apps, Flutter projects and experience building for Android, iOS and the web. I’m open to freelance work and Flutter developer roles.">
+  <meta property="og:url" content="https://sudhanshu-flutter-portfolio.web.app/">
+  <meta property="og:image" content="https://sudhanshu-flutter-portfolio.web.app/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sudhanshu Singh — Flutter Developer in Mumbai, India. Android, iOS and web.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sudhanshu Singh — Flutter Developer in Mumbai">
+  <meta name="twitter:description" content="Published apps, Flutter projects and experience building for Android, iOS and the web.">
+  <meta name="twitter:image" content="https://sudhanshu-flutter-portfolio.web.app/share.png">
+  <meta name="twitter:image:alt" content="Sudhanshu Singh — Flutter Developer in Mumbai, India. Android, iOS and web.">
   <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#efefec" media="(prefers-color-scheme: light)">
-
-  <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Sudhanshu Singh">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>Sudhanshu Singh — Flutter Developer</title>
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portfolio.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": "https://sudhanshu-flutter-portfolio.web.app/",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Sudhanshu Singh",
+      "jobTitle": "Flutter Developer",
+      "url": "https://sudhanshu-flutter-portfolio.web.app/",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Mumbai",
+        "addressCountry": "IN"
+      },
+      "knowsAbout": ["Flutter", "Dart", "Firebase", "Supabase", "Android", "iOS", "REST APIs"],
+      "sameAs": [
+        "https://github.com/Sudhanshu20d",
+        "https://www.linkedin.com/in/sudhanshu-singh-0a4822278/",
+        "https://www.instagram.com/Shudhanshu_sd/",
+        "https://x.com/shudhanshu_sd?s=11"
+      ]
+    }
+  }
+  </script>
+  <noscript><style>#loading-screen { display: none !important; }</style></noscript>
   <style>
     :root { color-scheme: dark light; --background: #0b0b0c; --text: #ededed; --muted: #7d7d83; --lines: #222225; --accent: #ff4b1f; }
     @media (prefers-color-scheme: light) { :root { --background: #efefec; --text: #0b0b0c; --lines: #d0d0cd; } }
@@ -208,9 +229,9 @@
     };
 
     window.addEventListener('flutter-first-frame', function() {
-      window.flutterAppReady = true;
-      checkFadeOut();
-    });
+      document.getElementById('portfolio')?.remove();
+      window.notifyFlutterReady();
+    }, { once: true });
 
     // Failsafe timeout so the loader never remains stuck indefinitely
     setTimeout(function() {
@@ -231,7 +252,98 @@
       </div>
     </div>
   </div>
+  <!-- This is the working, script-independent version of the portfolio. -->
+  <div id="portfolio" class="document">
+    <div class="sheet">
+      <nav aria-label="Portfolio">
+        <a class="brand" href="#hero" aria-label="Sudhanshu Singh home">SD</a>
+        <a href="#apps">Apps</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+        <a href="resume.html">Résumé ↗</a>
+      </nav>
+      <main>
+        <section id="hero">
+          <div>
+            <h1>Sudhanshu Singh <span>— Flutter Developer in Mumbai</span></h1>
+            <p>I build Android, iOS and web apps with Flutter, Dart, Firebase and Supabase.</p>
+            <div class="links"><a href="#apps">View published apps</a><a href="resume.html">View résumé</a></div>
+          </div>
+          <img src="assets/assets/images/portrait/sudhanshu-enhanced-v1.jpg" alt="Portrait of Sudhanshu Singh" width="1254" height="1254">
+        </section>
+        <section id="apps">
+          <h2>Published apps</h2>
+          <div class="columns">
+            <article>
+              <h3>StartupVapi Community</h3>
+              <p>Founders, students and professionals can discover events, join workshops and share resources in Vapi’s startup community.</p>
+              <div class="links">
+                <a href="https://play.google.com/store/apps/details?id=com.app.mycitycommunity&amp;pcampaignid=web_share" aria-label="StartupVapi Community on Google Play">Google Play</a>
+                <a href="https://apps.apple.com/us/app/vapi-startup-community/id6759277348" aria-label="StartupVapi Community on the App Store">App Store</a>
+              </div>
+            </article>
+            <article>
+              <h3>Bhajan &amp; Kirtan</h3>
+              <p>A devotional music app where listeners stream songs, create playlists and manage their playback queue.</p>
+              <a href="https://play.google.com/store/apps/details?id=com.Rndtechnosoft.bhajankirtan" aria-label="Bhajan and Kirtan on Google Play">Google Play</a>
+            </article>
+            <article>
+              <h3>AGB Courier &amp; Cargo Service</h3>
+              <p>Courier teams handle bookings, track shipments, record proof of delivery and manage billing in one app.</p>
+              <a href="https://play.google.com/store/apps/details?id=com.agbcourier.app&amp;hl=en_IN" aria-label="AGB Courier and Cargo Service on Google Play">Google Play</a>
+            </article>
+          </div>
+        </section>
+        <section id="projects">
+          <h2>Selected projects</h2>
+          <div class="columns">
+            <article><h3>Animal Pop Kids</h3><p>A Flutter project from my portfolio.</p></article>
+            <article><h3>CRM365</h3><p>A mobile CRM client for business workflows.</p></article>
+            <article><h3>Saifee Milk</h3><p>Tools for distributors and drivers to manage inventory, plan delivery routes and verify handoffs.</p></article>
+          </div>
+        </section>
+        <section id="about">
+          <h2>About me</h2>
+          <p>I’m Sudhanshu Singh, a Flutter app developer based in Mumbai, India. I care about what happens after an app ships, from how quickly a screen responds to how reliably it stores data.</p>
+          <h2>Skills</h2>
+          <p>I build interfaces with Flutter and Dart, manage state with Bloc and Provider, and connect apps to REST APIs, Firebase and Supabase. I use Hive and SQLite for local storage.</p>
+        </section>
+        <section id="experience">
+          <h2>Experience</h2>
+          <h3>RND Technosoft</h3>
+          <p>I work full-time as a Flutter developer, building mobile apps, integrating REST APIs and shipping releases to Google Play.</p>
+          <h3>AGB Software</h3>
+          <p>I work with AGB Software as a freelance Flutter developer in India.</p>
+          <h3>Suess Innovative</h3>
+          <p>I previously worked at Suess Innovative as a Flutter developer on mobile applications.</p>
+        </section>
+        <section>
+          <h2>GitHub projects</h2>
+          <ul>
+            <li><a href="https://github.com/Sudhanshu20d/cinebook">cinebook</a> — cinema ticket booking and seat selection</li>
+            <li><a href="https://github.com/Sudhanshu20d/doctor_appointment">doctor_appointment</a> — appointment scheduling</li>
+            <li><a href="https://github.com/Sudhanshu20d/Flutter---Offline-Database--Sqlite">Flutter---Offline-Database--Sqlite</a> — local storage and API integration</li>
+            <li><a href="https://github.com/Sudhanshu20d/flutter-auth-app">flutter-auth-app</a> — sign-up and login</li>
+            <li><a href="https://github.com/Sudhanshu20d/HabitX">HabitX</a> — daily routines and habit tracking</li>
+          </ul>
+        </section>
+        <section id="contact">
+          <h2>Contact</h2>
+          <p>I’m open to freelance projects and Flutter developer roles.</p>
+          <p><a href="mailto:about.sudhanshu@gmail.com">about.sudhanshu@gmail.com</a></p>
+          <div class="links">
+            <a href="https://github.com/Sudhanshu20d">GitHub</a>
+            <a href="https://www.linkedin.com/in/sudhanshu-singh-0a4822278/">LinkedIn</a>
+            <a href="https://www.instagram.com/Shudhanshu_sd/">Instagram</a>
+            <a href="https://x.com/shudhanshu_sd?s=11">X</a>
+            <a href="#hero">Back to top ↑</a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
-
